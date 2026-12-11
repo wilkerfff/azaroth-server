@@ -1,7 +1,6 @@
 # Blueprint do Render — Azaroth servidor (Free, sem cartão)
 # Uso: Render Dashboard > New > Blueprint > conectar o repositório azaroth-server.
 # Região virginia = mais perto do Brasil no Render (não existe São Paulo).
-# O build usa o Dockerfile da raiz, que extrai azaroth-server-repo.zip.
 services:
   - type: web
     name: azaroth-server
@@ -11,7 +10,6 @@ services:
     dockerfilePath: ./Dockerfile
     healthCheckPath: /
     envVars:
-      # Trava de segurança: banco ligado é obrigatório para abrir ao público
       - key: SKIP_DATABASE
         value: "false"
       - key: MONGODB_SRV
