@@ -20,6 +20,11 @@ services:
         value: "true"
       - key: MONGODB_DATABASE
         value: azaroth
+      # Atlas/SRV: URI mongodb+srv nao pode ter porta; usuario vive no admin
+      - key: MONGODB_PORT
+        value: "0"
+      - key: MONGODB_AUTH_SOURCE
+        value: admin
       - key: MAX_PLAYERS
         value: "50"
       # Preencher no painel do Render (nunca no git/chat):
