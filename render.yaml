@@ -34,6 +34,18 @@ services:
         sync: false
       - key: ADMIN_USERNAMES
         sync: false
+      # Login com Google: preencher no painel do Render (nunca no
+      # git/chat/Vercel). Ver docs/google-login-azaroth.md no repo do jogo.
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: GOOGLE_REDIRECT_URI
+        value: "https://azaroth-server.onrender.com/auth/google/callback"
+      - key: GOOGLE_CLIENT_URL
+        value: "https://azaroth.vercel.app/jogar/"
+      - key: GOOGLE_ALLOWED_RETURN_ORIGINS
+        value: "https://azaroth.vercel.app,http://localhost:9000,http://127.0.0.1:9000"
       - key: ACCESS_TOKEN
         generateValue: true
       - key: HUB_ACCESS_TOKEN
